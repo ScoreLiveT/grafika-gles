@@ -17,6 +17,7 @@
 package tw.gasol.android.grafika.gles;
 
 import android.opengl.Matrix;
+import android.util.Log;
 
 /**
  * Base class for a 2d object.  Includes position, scale, rotation, and flat-shaded color.
@@ -102,9 +103,6 @@ public class Sprite2d {
         }
         while (angle <= -360.0f) {
             angle += 360.0f;
-        }
-        if (mAngle == angle) {
-            return;
         }
         mAngle = angle;
         mMatrixReady = false;

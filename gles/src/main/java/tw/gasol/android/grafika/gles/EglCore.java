@@ -68,9 +68,8 @@ public final class EglCore {
     /**
      * Prepares EGL display and context.
      * <p>
-     *
      * @param sharedContext The context to share, or null if sharing is not desired.
-     * @param flags         Configuration bit flags, e.g. FLAG_RECORDABLE.
+     * @param flags Configuration bit flags, e.g. FLAG_RECORDABLE.
      */
     public EglCore(EGLContext sharedContext, int flags) {
         if (mEGLDisplay != EGL14.EGL_NO_DISPLAY) {
@@ -139,7 +138,7 @@ public final class EglCore {
     /**
      * Finds a suitable EGLConfig.
      *
-     * @param flags   Bit flags from constructor.
+     * @param flags Bit flags from constructor.
      * @param version Must be 2 or 3.
      */
     private EGLConfig getConfig(int flags, int version) {
@@ -227,18 +226,7 @@ public final class EglCore {
      * <p>
      * If this is destined for MediaCodec, the EGLConfig should have the "recordable" attribute.
      */
-    public EGLSurface createWindowSurface(Surface surface) {
-        return createWindowSurfaceInternal(surface);
-    }
-
-    /**
-     * @see EglCore#createWindowSurface(Surface)
-     */
-    public EGLSurface createWindowSurface(SurfaceTexture surfaceTexture) {
-        return createWindowSurfaceInternal(surfaceTexture);
-    }
-
-    private EGLSurface createWindowSurfaceInternal(Object surface) {
+    public EGLSurface createWindowSurface(Object surface) {
         if (!(surface instanceof Surface) && !(surface instanceof SurfaceTexture)) {
             throw new RuntimeException("invalid surface: " + surface);
         }
@@ -331,7 +319,7 @@ public final class EglCore {
      */
     public boolean isCurrent(EGLSurface eglSurface) {
         return mEGLContext.equals(EGL14.eglGetCurrentContext()) &&
-                eglSurface.equals(EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW));
+            eglSurface.equals(EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW));
     }
 
     /**
